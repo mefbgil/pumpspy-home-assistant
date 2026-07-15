@@ -5,12 +5,13 @@
       "user": {
         "title": "Connect to PumpSpy",
         "description": "PumpSpy's legacy cloud service at {base_url} does not support HTTPS. Your initial login and device data will travel over an unencrypted connection. Continue only if you accept this risk.",
-        "data": {"username": "PumpSpy email", "password": "PumpSpy password", "device_id": "Device ID", "name": "Fallback device name", "base_url": "API URL"},
-        "data_description": {"device_id": "The numeric PumpSpy device ID previously used by the bridge.", "base_url": "Leave unchanged unless you operate a compatible API gateway."}
-      }
+        "data": {"username": "PumpSpy email", "password": "PumpSpy password", "base_url": "API URL"},
+        "data_description": {"base_url": "Leave unchanged unless you operate a compatible API gateway."}
+      },
+      "device": {"title": "Select a PumpSpy device", "description": "Choose the battery backup system to add. Devices at every location on this account are included.", "data": {"device_id": "Device"}}
     },
-    "error": {"cannot_connect": "Unable to connect to PumpSpy or find that device", "invalid_auth": "Invalid PumpSpy email or password"},
-    "abort": {"already_configured": "This PumpSpy device is already configured"}
+    "error": {"cannot_connect": "Unable to connect to PumpSpy", "invalid_auth": "Invalid PumpSpy email or password", "no_supported_devices": "No supported PumpSpy battery backup systems were found on this account"},
+    "abort": {"already_configured": "This PumpSpy device is already configured", "discovery_expired": "Device discovery expired; start setup again"}
   },
   "options": {"step": {"init": {"title": "PumpSpy options", "data": {"scan_interval": "Polling interval (seconds)", "battery_low_percent": "Low battery threshold (%)"}}}},
   "entity": {

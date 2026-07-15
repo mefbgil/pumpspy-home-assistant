@@ -8,22 +8,28 @@
         "data": {
           "username": "PumpSpy email",
           "password": "PumpSpy password",
-          "device_id": "Device ID",
-          "name": "Fallback device name",
           "base_url": "API URL"
         },
         "data_description": {
-          "device_id": "The numeric PumpSpy device ID previously used by the bridge.",
           "base_url": "Leave unchanged unless you operate a compatible API gateway."
+        }
+      },
+      "device": {
+        "title": "Select a PumpSpy device",
+        "description": "Choose the battery backup system to add. Devices at every location on this account are included.",
+        "data": {
+          "device_id": "Device"
         }
       }
     },
     "error": {
-      "cannot_connect": "Unable to connect to PumpSpy or find that device",
-      "invalid_auth": "Invalid PumpSpy email or password"
+      "cannot_connect": "Unable to connect to PumpSpy",
+      "invalid_auth": "Invalid PumpSpy email or password",
+      "no_supported_devices": "No supported PumpSpy battery backup systems were found on this account"
     },
     "abort": {
-      "already_configured": "This PumpSpy device is already configured"
+      "already_configured": "This PumpSpy device is already configured",
+      "discovery_expired": "Device discovery expired; start setup again"
     }
   },
   "options": {

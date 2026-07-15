@@ -4,7 +4,7 @@ A native Home Assistant custom integration for PumpSpy battery backup sump-pump 
 
 ## Features
 
-- UI-based setup; no YAML or MQTT broker required
+- UI-based account authentication and device discovery; no YAML, copied device ID, or MQTT broker required
 - Reuses its access token and only logs in again when necessary
 - Configurable polling interval (60 seconds by default; 30 seconds minimum)
 - Main and backup pump cycle details
@@ -27,7 +27,7 @@ Do not install this integration unless you accept that risk. A custom API URL ca
 4. Install **PumpSpy** and restart Home Assistant.
 5. Go to **Settings → Devices & services → Add integration**, then search for **PumpSpy**.
 
-Enter your PumpSpy email, password, and numeric device ID. The integration validates the account and device before saving anything.
+Enter your PumpSpy email and password, then select a discovered battery backup system. Devices from every location on the account are shown in one list.
 
 ## Migrating from `pumpspy_mqtt.py`
 

@@ -4,12 +4,13 @@ from datetime import timedelta
 
 DOMAIN = "pumpspy"
 DEFAULT_BASE_URL = "http://www.pumpspy.com:8081"
-DEFAULT_NAME = "PumpSpy"
 DEFAULT_SCAN_INTERVAL = 60
 DEFAULT_BATTERY_LOW_PERCENT = 30
 MIN_SCAN_INTERVAL = 30
+SUPPORTED_DEVICE_TYPE = 3
 
 CONF_DEVICE_ID = "device_id"
+CONF_DEVICE_TYPE = "device_type"
 CONF_BASE_URL = "base_url"
 CONF_SCAN_INTERVAL = "scan_interval"
 CONF_BATTERY_LOW_PERCENT = "battery_low_percent"
