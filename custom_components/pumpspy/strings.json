@@ -1,0 +1,69 @@
+{
+  "title": "PumpSpy",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to PumpSpy",
+        "description": "PumpSpy's legacy cloud service at {base_url} does not support HTTPS. Your initial login and device data will travel over an unencrypted connection. Continue only if you accept this risk.",
+        "data": {
+          "username": "PumpSpy email",
+          "password": "PumpSpy password",
+          "device_id": "Device ID",
+          "name": "Fallback device name",
+          "base_url": "API URL"
+        },
+        "data_description": {
+          "device_id": "The numeric PumpSpy device ID previously used by the bridge.",
+          "base_url": "Leave unchanged unless you operate a compatible API gateway."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unable to connect to PumpSpy or find that device",
+      "invalid_auth": "Invalid PumpSpy email or password"
+    },
+    "abort": {
+      "already_configured": "This PumpSpy device is already configured"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "PumpSpy options",
+        "data": {
+          "scan_interval": "Polling interval (seconds)",
+          "battery_low_percent": "Low battery threshold (%)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "rssi": {"name": "Signal strength"},
+      "battery_percentage": {"name": "Battery"},
+      "battery_voltage": {"name": "Battery voltage"},
+      "battery_estimated_life": {"name": "Battery estimated life"},
+      "battery_last_test": {"name": "Battery last test"},
+      "battery_last_update": {"name": "Battery last update"},
+      "main_last_cycle": {"name": "Main last cycle"},
+      "main_cycle_duration": {"name": "Main cycle duration"},
+      "main_cycles_today": {"name": "Main cycles today"},
+      "backup_last_cycle": {"name": "Backup last cycle"},
+      "backup_cycle_duration": {"name": "Backup cycle duration"},
+      "backup_cycles_today": {"name": "Backup cycles today"},
+      "health_state": {"name": "Health state"}
+    },
+    "binary_sensor": {
+      "connected": {"name": "Connection problem"},
+      "high_water_alert": {"name": "High water alert"},
+      "ac_power_loss": {"name": "AC power loss"},
+      "excessive_current": {"name": "Excessive current"},
+      "excessive_run_time": {"name": "Excessive run time"},
+      "battery_charge_level": {"name": "Battery level problem"},
+      "backup_excessive_run_time": {"name": "Backup excessive run time"},
+      "backup_excessive_current": {"name": "Backup excessive current"},
+      "primary_pump_failure": {"name": "Primary pump failure"},
+      "backup_pump_failure": {"name": "Backup pump failure"}
+    }
+  }
+}
