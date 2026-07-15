@@ -6,12 +6,20 @@ A native Home Assistant custom integration for PumpSpy battery backup sump-pump 
 
 - UI-based account authentication and device discovery; no YAML, copied device ID, or MQTT broker required
 - Reuses its access token and only logs in again when necessary
-- Configurable polling interval (60 seconds by default; 30 seconds minimum)
+- Configurable polling interval (5 minutes by default; 60 seconds minimum)
 - Main and backup pump cycle details
 - Battery charge, voltage, estimated life, and test timestamps
 - Ten PumpSpy problem indicators
 - Aggregate `ok`, `warning`, `alert`, or `critical` health sensor
 - Configurable low-battery threshold
+- Adaptive backoff for PumpSpy `429` and `5xx` responses, timeouts, and connection failures
+- Last-known-good readings remain available during transient outages for up to one hour
+
+## Cloud resilience
+
+PumpSpy's legacy API can intermittently return `500` even when requests immediately before and after it succeed. The integration treats these responses, rate-limit responses, timeouts, and connection failures as temporary.
+
+After a temporary failure, polling backs off from the configured interval up to a maximum of one hour, with a small randomized offset. A successful response immediately restores the normal interval. During the first hour of an outage, entities retain their last successful readings and the Health State sensor reports diagnostic attributes including data freshness, last success, consecutive failures, current polling interval, and the last error. After the grace period expires, entities become unavailable until PumpSpy recovers.
 
 ## Important security notice
 

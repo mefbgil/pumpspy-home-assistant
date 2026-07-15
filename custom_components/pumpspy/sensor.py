@@ -88,4 +88,15 @@ class PumpSpyHealthSensor(PumpSpyEntity, SensorEntity):
     @property
     def extra_state_attributes(self):
         state, reason = health_state(self.coordinator.data)
-        return {"reason": reason, "active_alerts": active_alerts(self.coordinator.data), "worst_state": state}
+        metadata = self.coordinator.data.get("_pumpspy_meta", {})
+        return {
+            "reason": reason,
+            "active_alerts": active_alerts(self.coordinator.data),
+            "worst_state": state,
+            "cloud_data_stale": metadata.get("stale", False),
+            "last_success": metadata.get("last_success"),
+            "stale_age_seconds": metadata.get("stale_age_seconds", 0),
+            "consecutive_failures": metadata.get("consecutive_failures", 0),
+            "poll_interval_seconds": metadata.get("poll_interval_seconds"),
+            "last_error": metadata.get("last_error"),
+        }

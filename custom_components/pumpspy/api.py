@@ -24,6 +24,33 @@ class PumpSpyConnectionError(PumpSpyError):
         self.stage = stage
 
 
+class PumpSpyTransientError(PumpSpyConnectionError):
+    """PumpSpy returned a temporary failure that should be backed off."""
+
+    def __init__(
+        self,
+        message: str,
+        stage: str = "cannot_connect",
+        *,
+        status: int | None = None,
+        retry_after: float | None = None,
+    ) -> None:
+        super().__init__(message, stage)
+        self.status = status
+        self.retry_after = retry_after
+
+
+def _retry_after(response) -> float | None:
+    """Return a safe numeric Retry-After delay when one is supplied."""
+    value = response.headers.get("Retry-After")
+    if value is None:
+        return None
+    try:
+        return min(3600.0, max(60.0, float(value)))
+    except (TypeError, ValueError):
+        return None
+
+
 class PumpSpyApi:
     """Small API client that reuses an access token between polls."""
 
@@ -58,12 +85,22 @@ class PumpSpyApi:
             if response.status in (400, 401, 403):
                 response.release()
                 raise PumpSpyAuthenticationError("Invalid PumpSpy credentials")
+            if response.status == 429 or response.status >= 500:
+                status = response.status
+                retry_after = _retry_after(response)
+                response.release()
+                raise PumpSpyTransientError(
+                    f"PumpSpy login temporarily failed (HTTP {status})",
+                    "auth_connect",
+                    status=status,
+                    retry_after=retry_after,
+                )
             response.raise_for_status()
             body = await response.json(content_type=None)
-        except PumpSpyAuthenticationError:
+        except (PumpSpyAuthenticationError, PumpSpyTransientError):
             raise
-        except (ClientError, ValueError) as err:
-            raise PumpSpyConnectionError(
+        except (ClientError, TimeoutError, ValueError) as err:
+            raise PumpSpyTransientError(
                 f"Authentication request failed: {type(err).__name__}",
                 "auth_connect",
             ) from err
@@ -102,12 +139,26 @@ class PumpSpyApi:
                 if response.status == 404:
                     response.release()
                     raise PumpSpyConnectionError("PumpSpy resource was not found", stage)
+                if response.status == 429 or response.status >= 500:
+                    status = response.status
+                    retry_after = _retry_after(response)
+                    response.release()
+                    raise PumpSpyTransientError(
+                        f"PumpSpy temporarily failed (HTTP {status})",
+                        stage,
+                        status=status,
+                        retry_after=retry_after,
+                    )
                 response.raise_for_status()
                 return await response.json(content_type=None)
             except (PumpSpyAuthenticationError, PumpSpyConnectionError):
                 raise
-            except (ClientResponseError, ClientError, ValueError) as err:
+            except ClientResponseError as err:
                 raise PumpSpyConnectionError(
+                    f"PumpSpy rejected the request (HTTP {err.status})", stage
+                ) from err
+            except (ClientError, TimeoutError, ValueError) as err:
+                raise PumpSpyTransientError(
                     f"PumpSpy request failed: {type(err).__name__}", stage
                 ) from err
 
