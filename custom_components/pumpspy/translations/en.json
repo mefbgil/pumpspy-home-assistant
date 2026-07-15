@@ -10,7 +10,7 @@
       },
       "device": {"title": "Select a PumpSpy device", "description": "Choose the battery backup system to add. Devices at every location on this account are included.", "data": {"device_id": "Device"}}
     },
-    "error": {"cannot_connect": "Unable to connect to PumpSpy", "invalid_auth": "Invalid PumpSpy email or password", "no_supported_devices": "No supported PumpSpy battery backup systems were found on this account"},
+    "error": {"cannot_connect": "Unable to connect to PumpSpy", "auth_connect": "PumpSpy's login service could not be reached", "auth_response": "PumpSpy's login response did not contain an access token", "account_lookup": "Login succeeded, but PumpSpy could not retrieve the account record", "locations_lookup": "Login succeeded, but PumpSpy could not retrieve account locations", "devices_lookup": "PumpSpy retrieved the account, but could not retrieve its devices", "device_details_lookup": "PumpSpy found a device, but could not identify its device type", "invalid_auth": "Invalid PumpSpy email or password", "no_supported_devices": "No supported PumpSpy battery backup systems were found on this account"},
     "abort": {"already_configured": "This PumpSpy device is already configured", "discovery_expired": "Device discovery expired; start setup again"}
   },
   "options": {"step": {"init": {"title": "PumpSpy options", "data": {"scan_interval": "Polling interval (seconds)", "battery_low_percent": "Low battery threshold (%)"}}}},

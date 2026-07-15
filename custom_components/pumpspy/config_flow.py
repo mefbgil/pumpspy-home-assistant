@@ -48,8 +48,8 @@ class PumpSpyConfigFlow(ConfigFlow, domain=DOMAIN):
                 discovered = await api.async_discover_devices()
             except PumpSpyAuthenticationError:
                 errors["base"] = "invalid_auth"
-            except PumpSpyConnectionError:
-                errors["base"] = "cannot_connect"
+            except PumpSpyConnectionError as err:
+                errors["base"] = err.stage
             else:
                 supported = [
                     device
