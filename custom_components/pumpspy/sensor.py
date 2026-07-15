@@ -7,7 +7,12 @@ from datetime import datetime, timezone
 from typing import Any, Callable
 
 from homeassistant.components.sensor import SensorDeviceClass, SensorEntity, SensorEntityDescription, SensorStateClass
-from homeassistant.const import PERCENTAGE, UnitOfElectricPotential, UnitOfSignalStrength, UnitOfTime
+from homeassistant.const import (
+    PERCENTAGE,
+    SIGNAL_STRENGTH_DECIBELS_MILLIWATT,
+    UnitOfElectricPotential,
+    UnitOfTime,
+)
 
 from . import PumpSpyConfigEntry
 from .binary_sensor import active_alerts, health_state
@@ -37,7 +42,7 @@ class PumpSpySensorDescription(SensorEntityDescription):
 
 
 SENSORS = (
-    PumpSpySensorDescription(key="rssi", translation_key="rssi", native_unit_of_measurement=UnitOfSignalStrength.DECIBELS_MILLIWATT, device_class=SensorDeviceClass.SIGNAL_STRENGTH, icon="mdi:wifi-strength-2", value_fn=lambda d: d.get("last_rssi")),
+    PumpSpySensorDescription(key="rssi", translation_key="rssi", native_unit_of_measurement=SIGNAL_STRENGTH_DECIBELS_MILLIWATT, device_class=SensorDeviceClass.SIGNAL_STRENGTH, icon="mdi:wifi-strength-2", value_fn=lambda d: d.get("last_rssi")),
     PumpSpySensorDescription(key="battery_percentage", translation_key="battery_percentage", native_unit_of_measurement=PERCENTAGE, device_class=SensorDeviceClass.BATTERY, value_fn=lambda d: d.get("battery_charge_percentage")),
     PumpSpySensorDescription(key="battery_voltage", translation_key="battery_voltage", native_unit_of_measurement=UnitOfElectricPotential.VOLT, device_class=SensorDeviceClass.VOLTAGE, value_fn=lambda d: _volts(d.get("battery_voltage"))),
     PumpSpySensorDescription(key="battery_estimated_life", translation_key="battery_estimated_life", native_unit_of_measurement=PERCENTAGE, device_class=SensorDeviceClass.BATTERY, icon="mdi:battery-clock", value_fn=lambda d: d.get("battery_estimated_life")),
