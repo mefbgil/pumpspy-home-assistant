@@ -16,6 +16,7 @@ from homeassistant.const import (
 
 from . import PumpSpyConfigEntry
 from .binary_sensor import active_alerts, health_state
+from .const import CONF_BATTERY_LOW_PERCENT, DEFAULT_BATTERY_LOW_PERCENT
 from .entity import PumpSpyEntity
 
 
@@ -59,7 +60,8 @@ SENSORS = (
 
 async def async_setup_entry(hass, entry: PumpSpyConfigEntry, async_add_entities) -> None:
     coordinator = entry.runtime_data
-    async_add_entities([PumpSpySensor(coordinator, description) for description in SENSORS] + [PumpSpyHealthSensor(coordinator)])
+    threshold = (entry.data | entry.options).get(CONF_BATTERY_LOW_PERCENT, DEFAULT_BATTERY_LOW_PERCENT)
+    async_add_entities([PumpSpySensor(coordinator, description) for description in SENSORS] + [PumpSpyHealthSensor(coordinator, threshold)])
 
 
 class PumpSpySensor(PumpSpyEntity, SensorEntity):
@@ -78,20 +80,21 @@ class PumpSpyHealthSensor(PumpSpyEntity, SensorEntity):
     _attr_translation_key = "health_state"
     _attr_icon = "mdi:shield-alert"
 
-    def __init__(self, coordinator) -> None:
+    def __init__(self, coordinator, threshold: float) -> None:
         super().__init__(coordinator, "health_state")
+        self._threshold = threshold
 
     @property
     def native_value(self) -> str:
-        return health_state(self.coordinator.data)[0]
+        return health_state(self.coordinator.data, self._threshold)[0]
 
     @property
     def extra_state_attributes(self):
-        state, reason = health_state(self.coordinator.data)
+        state, reason = health_state(self.coordinator.data, self._threshold)
         metadata = self.coordinator.data.get("_pumpspy_meta", {})
         return {
             "reason": reason,
-            "active_alerts": active_alerts(self.coordinator.data),
+            "active_alerts": active_alerts(self.coordinator.data, self._threshold),
             "worst_state": state,
             "cloud_data_stale": metadata.get("stale", False),
             "last_success": metadata.get("last_success"),
